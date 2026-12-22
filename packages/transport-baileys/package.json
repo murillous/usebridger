@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@usebridger/core": "workspace:^",
-    "baileys": "7.0.0-rc14"
+    "baileys": "7.2.4"
   },
   "devDependencies": {
     "@usebridger/testing": "workspace:^"
