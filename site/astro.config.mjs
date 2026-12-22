@@ -5,6 +5,7 @@ import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightTypeDoc, { typeDocSidebarGroup } from 'starlight-typedoc';
 import { renderIndex } from './scripts/llms.ts';
 import { BASE } from './scripts/sync-content.ts';
+import { estiloDeCodigo, temaDeCodigo } from './src/styles/codigo.ts';
 
 const SITE = 'https://thera-org.github.io';
 
@@ -16,6 +17,30 @@ export default defineConfig({
     starlight({
       title: 'Bridger',
       description: 'Framework de bots de mensageria: transports, storage e plugins.',
+      logo: { src: './src/assets/bridger-sobre-zarcao.svg', replacesTitle: true },
+      favicon: '/favicon.svg',
+      head: [
+        {
+          tag: 'link',
+          attrs: { rel: 'apple-touch-icon', href: `${BASE}/apple-touch-icon.png` },
+        },
+      ],
+      customCss: [
+        '@fontsource-variable/gabarito',
+        '@fontsource-variable/onest',
+        '@fontsource-variable/jetbrains-mono',
+        './src/styles/tema.css',
+      ],
+      components: {
+        Hero: './src/components/Hero.astro',
+        PageTitle: './src/components/PageTitle.astro',
+      },
+      // Um tema só: o código fica sobre Vinho no claro e no escuro.
+      expressiveCode: {
+        themes: [temaDeCodigo],
+        useStarlightUiThemeColors: false,
+        styleOverrides: estiloDeCodigo,
+      },
       defaultLocale: 'root',
       locales: {
         root: { label: 'Português', lang: 'pt-BR' },

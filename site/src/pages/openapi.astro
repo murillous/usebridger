@@ -9,6 +9,7 @@ const spec = `${base}openapi.json`;
 <!doctype html>
 <html lang="pt-BR">
   <head>
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>API HTTP do core | Bridger</title>
@@ -22,6 +23,11 @@ const spec = `${base}openapi.json`;
         url: spec,
         // Sem cliente de teste apontando para o próprio site: a API roda no bot de cada app.
         hideTestRequestButton: true,
+        // Cores da marca (marca/README.md) sobre o tema padrão do Scalar.
+        customCss: `
+          .light-mode { --scalar-color-1: #3b0a2a; --scalar-color-accent: #b83300; --scalar-background-2: #fff6fb; --scalar-background-3: #fcebf4; --scalar-sidebar-background-1: #fff6fb; }
+          .dark-mode { --scalar-color-accent: #ff9b75; --scalar-background-1: #210417; --scalar-background-2: #2a061d; --scalar-background-3: #3b0a2a; --scalar-sidebar-background-1: #2a061d; }
+        `,
         metaData: { title: 'API HTTP do core | Bridger' },
       });
     </script>
