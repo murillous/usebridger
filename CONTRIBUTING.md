@@ -97,7 +97,7 @@ não vai para o tarball.
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/murillous/usebridger.git",
+    "url": "git+https://github.com/thera-org/usebridger.git",
     "directory": "packages/<nome>"
   },
   "type": "module",
@@ -178,6 +178,9 @@ servidor de desenvolvimento. Os dois sincronizam o Markdown antes. Onde cada pá
 - `site/src/content/docs/`: páginas escritas à mão (home, getting started).
 - `examples/`: código dos exemplos do getting started, pacotes privados verificados no
   typecheck e no teste.
+
+O visual do site está em `site/src/styles/` e `site/src/components/`; logo, ícone, gif e cores, em
+[`marca/`](marca/README.md).
 
 A referência da API é gerada do fonte pelo TypeDoc (rode `pnpm build` antes). Cada subpath dos
 `exports` com a condição `@usebridger/source` vira um módulo com o nome do import

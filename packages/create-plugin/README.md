@@ -14,7 +14,7 @@ build com `tsdown` e o changesets configurado. Instala, testa e builda sem ediç
 
 Requer Node 24 ou mais novo.
 
-- [Documentação](https://github.com/murillous/usebridger/blob/main/packages/create-plugin/docs/README.md)
-- [Guias para escrever um plugin](https://github.com/murillous/usebridger/blob/main/docs/guias/README.md)
+- [Documentação](https://github.com/thera-org/usebridger/blob/main/packages/create-plugin/docs/README.md)
+- [Guias para escrever um plugin](https://github.com/thera-org/usebridger/blob/main/docs/guias/README.md)
 
-Licença [Apache-2.0](https://github.com/murillous/usebridger/blob/main/LICENSE).
+Licença [Apache-2.0](https://github.com/thera-org/usebridger/blob/main/LICENSE).

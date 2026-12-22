@@ -1,0 +1,36 @@
+---
+// Abertura da home (e da 404): o bot parado na ponte, uma mensagem chega e a resposta sai. A cena
+// toca uma vez e para no fim, então dispensa botão de pausa; com movimento reduzido, já nasce no fim.
+import { LinkButton } from '@astrojs/starlight/components';
+import Bot from '#assets/bridger-bot.svg';
+import '#styles/home.css';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+---
+
+<div class="abertura">
+  <div class="abertura-dentro">
+    <div class="abertura-texto">
+      <h1 id="_top" data-page-title set:html={title} />
+      {tagline && <p set:html={tagline} />}
+      {
+        actions.length > 0 && (
+          <div class="acoes">
+            {actions.map(({ link, text, variant }) => (
+              <LinkButton href={link} variant={variant}>
+                {text}
+              </LinkButton>
+            ))}
+          </div>
+        )
+      }
+    </div>
+    <div class="cena" aria-hidden="true">
+      <span class="balao chega">!ping</span>
+      <Bot class="bot" />
+      <span class="balao sai">pong</span>
+    </div>
+  </div>
+  <div class="ponte"></div>
+</div>

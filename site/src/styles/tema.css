@@ -1,0 +1,269 @@
+/* Tema do site sobre as variáveis do Starlight. As cores saem de marca/marca.ts (ver marca/README.md). */
+:root {
+  --zarcao: #ff5a1f;
+  --vinho: #3b0a2a;
+  --rosa: #ffb8d9;
+  --ceu: #8fd3ff;
+  --ipe: #ffd23f;
+
+  --sl-font: "Onest Variable";
+  --sl-font-mono: "JetBrains Mono Variable";
+  --titulo: "Gabarito Variable", var(--__sl-font);
+
+  /* Fileira de arcos: a ponte da marca, usada como máscara na borda dos blocos de cor. */
+  --arcos: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cpath d='M0 0H40V20H35A15 15 0 0 0 5 20H0Z'/%3E%3C/svg%3E");
+
+  --sl-nav-height: 4rem;
+  --sl-line-height: 1.7;
+  --sl-text-h1: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --sl-text-h2: 1.875rem;
+  --sl-text-h3: 1.375rem;
+  --sl-text-h4: 1.125rem;
+
+  /* Escuro */
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #fbeaf3;
+  --sl-color-gray-2: #e6cfdb;
+  --sl-color-gray-3: #b99aab;
+  --sl-color-gray-4: #86637a;
+  --sl-color-gray-5: #57213f;
+  --sl-color-gray-6: #3b0a2a;
+  --sl-color-black: #210417;
+  --sl-color-accent-low: #57213f;
+  --sl-color-accent: var(--zarcao);
+  --sl-color-accent-high: #ff9b75;
+  --sl-color-bg-sidebar: #2a061d;
+  --sl-color-text-invert: var(--vinho);
+  --item-atual: var(--ipe);
+  --item-atual-texto: var(--vinho);
+
+  --sl-color-blue: var(--ceu);
+  --sl-color-blue-low: #17374d;
+  --sl-color-blue-high: #c9eaff;
+  --sl-color-purple: var(--rosa);
+  --sl-color-purple-low: #5c1c41;
+  --sl-color-purple-high: #ffdcec;
+  --sl-color-orange: var(--ipe);
+  --sl-color-orange-low: #4d3700;
+  --sl-color-orange-high: #ffe794;
+  --sl-color-red: #ff7a7a;
+  --sl-color-red-low: #5c1010;
+  --sl-color-red-high: #ffd0d0;
+}
+
+:root[data-theme="light"] {
+  --sl-color-white: var(--vinho);
+  --sl-color-gray-1: #4a1a38;
+  --sl-color-gray-2: #532743;
+  --sl-color-gray-3: #765066;
+  --sl-color-gray-4: #96758a;
+  --sl-color-gray-5: #e3c9d7;
+  --sl-color-gray-6: #fcebf4;
+  --sl-color-gray-7: #fff6fb;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #ffe1d5;
+  --sl-color-accent: #b83300;
+  --sl-color-accent-high: #7a2200;
+  --sl-color-text-accent: #b83300;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-bg-sidebar: #fff6fb;
+  --item-atual: var(--vinho);
+  --item-atual-texto: #ffffff;
+
+  --sl-color-blue: #2a9be0;
+  --sl-color-blue-low: #dcf1ff;
+  --sl-color-blue-high: #0b4266;
+  --sl-color-purple: #e667a5;
+  --sl-color-purple-low: #ffe6f2;
+  --sl-color-purple-high: #7d1f50;
+  --sl-color-orange: #e0a800;
+  --sl-color-orange-low: #fff3c9;
+  --sl-color-orange-high: #5c4400;
+  --sl-color-red: #d92d2d;
+  --sl-color-red-low: #ffe2e2;
+  --sl-color-red-high: #7d1010;
+}
+
+/* As faixas de cor da home passam da largura do conteúdo. */
+body {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.sl-markdown-content :is(h1, h2, h3, h4, h5) {
+  font-family: var(--titulo);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sl-color-text-accent);
+  outline-offset: 2px;
+}
+
+/* Cabeçalho: Zarcão nos dois temas, com tudo que é texto em Vinho (branco não passa em AA). */
+.page > .header {
+  background: var(--zarcao);
+  border-bottom: 0;
+  --sl-color-white: var(--vinho);
+  --sl-color-gray-1: var(--vinho);
+  --sl-color-gray-2: var(--vinho);
+  --sl-color-gray-3: var(--vinho);
+  --sl-color-gray-5: rgb(59 10 42 / 35%);
+  --sl-color-text-accent: var(--vinho);
+}
+.page > .header .site-title img {
+  height: 2.25rem;
+  /* A perna do "g" desce da linha: sem isto o nome parece alto demais. */
+  margin-top: 0.4rem;
+}
+.page > .header button[data-open-modal] {
+  background: #ff8557;
+  border-color: transparent;
+  border-radius: 999px;
+}
+.page > .header button[data-open-modal] kbd {
+  background: transparent;
+}
+@media (max-width: 50rem) {
+  .page > .header button[data-open-modal] {
+    width: 2.5rem;
+    justify-content: center;
+  }
+}
+.page > .header select option {
+  background: #fff;
+}
+
+/* Barra lateral: cada seção com o seu arco colorido, a mesma cor do título das páginas dela. */
+.sidebar-pane {
+  border: 0;
+}
+.sidebar-content ul ul li {
+  border: 0;
+  margin-inline-start: 0.5rem;
+}
+.sidebar-content .top-level > li {
+  --secao: var(--zarcao);
+}
+.sidebar-content .top-level > li:nth-child(1) {
+  --secao: var(--ipe);
+}
+.sidebar-content .top-level > li:nth-child(2) {
+  --secao: var(--rosa);
+}
+.sidebar-content .top-level > li:nth-child(3) {
+  --secao: var(--ceu);
+}
+.sidebar-content .top-level > li + li {
+  margin-top: 1.25rem;
+}
+.sidebar-content .top-level > li > details > summary .group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--titulo);
+}
+.sidebar-content .top-level > li > details > summary .group-label::before {
+  content: "";
+  width: 1rem;
+  height: 1.15rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--secao);
+}
+.sidebar-content .top-level > li > details > summary .large {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.sidebar-content a {
+  border-radius: 0.6rem 0.6rem 0.6rem 0;
+  padding-block: 0.35em;
+}
+.sidebar-content a:hover {
+  background: var(--sl-color-gray-6);
+}
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:is(:hover, :focus) {
+  background: var(--item-atual);
+  color: var(--item-atual-texto);
+}
+
+/* Texto */
+code,
+pre {
+  font-variant-ligatures: none;
+}
+.sl-markdown-content :not(pre) > code {
+  border-radius: 0.35rem;
+  background: var(--sl-color-gray-6);
+}
+.sl-markdown-content h2:not(:first-child) {
+  margin-top: 3rem;
+}
+.sl-markdown-content :is(th, td):first-child {
+  padding-inline-start: 0.75rem;
+}
+.sl-markdown-content th {
+  background: var(--sl-color-gray-6);
+  border: 0;
+  font-family: var(--titulo);
+}
+.sl-markdown-content .starlight-aside {
+  border: 0;
+  border-radius: 1.25rem 1.25rem 1.25rem 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.pagination-links a {
+  border: 0;
+  border-radius: 1.25rem 1.25rem 1.25rem 0;
+  background: var(--sl-color-gray-6);
+  box-shadow: none;
+}
+.pagination-links a:hover {
+  background: var(--sl-color-gray-5);
+}
+.pagination-links a[rel="next"] {
+  border-radius: 1.25rem 1.25rem 0;
+}
+.pagination-links .link-title {
+  font-family: var(--titulo);
+  font-weight: 700;
+}
+
+.content-panel {
+  --secao: var(--zarcao);
+}
+.content-panel:has([data-secao="comecando"]) {
+  --secao: var(--ipe);
+}
+.content-panel:has([data-secao="guias"]) {
+  --secao: var(--rosa);
+}
+.content-panel:has([data-secao="conceitos"]) {
+  --secao: var(--ceu);
+}
+
+/* Bloco de cor do título: a borda de baixo é a ponte. */
+.content-panel:has(> .sl-container > .titulo) {
+  position: relative;
+  background: var(--secao);
+  padding-block: 2.75rem 2rem;
+  margin-bottom: 1.25rem;
+}
+.content-panel:has(> .sl-container > .titulo)::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 1.25rem;
+  background: var(--secao);
+  mask: var(--arcos) 0 0 / 2.5rem 1.25rem repeat-x;
+}
+.content-panel:has(> .sl-container > .titulo) + .content-panel {
+  border: 0;
+}

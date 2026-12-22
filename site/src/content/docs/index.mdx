@@ -3,38 +3,225 @@ title: Bridger
 description: Framework de bots de mensageria com transports, storage e plugins.
 template: splash
 hero:
-  tagline: Um framework de bots de mensageria em TypeScript. Você escolhe o transport e o storage, escreve plugins, e o Bridger cuida do resto.
+  title: Um bot para o WhatsApp, o Telegram e o seu site
+  tagline: O Bridger é um framework de bots de mensageria em TypeScript. Você escolhe o transport e o storage, escreve plugins, e ele cuida do resto.
   actions:
-    - text: Começar
+    - text: Suba seu primeiro bot
+      link: /usebridger/comecando/primeiro-bot/
+    - text: Entenda o que é
       link: /usebridger/comecando/o-que-e/
-      icon: right-arrow
-    - text: Pacotes
-      link: /usebridger/pacotes/core/
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
 
-<CardGrid>
-  <Card title="Guias" icon="open-book">
-    Como escrever um plugin: comandos, eventos, storage, scheduler e testes. Comece por [O que é o Bridger](/usebridger/comecando/o-que-e/).
-  </Card>
-  <Card title="Conceitos" icon="information">
-    Como o Bridger funciona e por quê: sessão, caminho da mensagem, plugins, config e operação. As [perguntas frequentes](/usebridger/conceitos/perguntas/) apontam para cada resposta.
-  </Card>
-  <Card title="Referência" icon="puzzle">
-    Documentação de cada pacote, do [`core`](/usebridger/pacotes/core/) aos transports e storages.
-  </Card>
-  <Card title="Documentação para LLMs" icon="seti:text">
-    Copie o link e mande para o seu assistente (Claude, ChatGPT, Cursor…) consultar a documentação enquanto constrói o bot com você:
+<div class="faixa vinho">
+<div class="lado-a-lado">
+<div>
 
-    ```text
-    https://murillous.github.io/usebridger/llms.txt
-    ```
+## Trocou de plataforma? Troque o transport
 
-    O [`llms.txt`](/usebridger/llms.txt) é o índice: aponta um conjunto por tópico (primeiro bot, plugin, config, API HTTP e painéis…) e um por pacote, cada um com os relacionados. A versão [completa](/usebridger/llms-full.txt) traz todas as páginas num arquivo só, e a [resumida](/usebridger/llms-small.txt) cabe em contextos menores.
-  </Card>
-  <Card title="Contribuindo" icon="github">
-    Como o [release](/usebridger/contribuindo/release/) dos pacotes funciona.
-  </Card>
-</CardGrid>
+O plugin não sabe se a mensagem veio do WhatsApp, do Telegram ou do chat do seu site. O que muda é o `transport`; no chat web, entra também o servidor HTTP.
+
+[Como escrever um plugin portável](/usebridger/guias/portabilidade/)
+
+</div>
+<div>
+
+<Tabs>
+<TabItem label="WhatsApp">
+
+```ts title="main.ts" "baileys({ pairing: 'qr' })"
+const bot = createBot({
+  transport: baileys({ pairing: 'qr' }),
+  storage: sqlite({ path: 'data/bot.sqlite' }),
+  plugins: [pareamento, ping],
+});
+
+await bot.start();
+```
+
+</TabItem>
+<TabItem label="Telegram">
+
+```ts title="main.ts" "telegram({ token: process.env.TELEGRAM_TOKEN ?? '' })"
+const bot = createBot({
+  transport: telegram({ token: process.env.TELEGRAM_TOKEN ?? '' }),
+  storage: sqlite({ path: 'data/bot.sqlite' }),
+  plugins: [ping],
+});
+
+await bot.start();
+```
+
+</TabItem>
+<TabItem label="Chat web">
+
+```ts title="main.ts" "web({ auth: { secret } })" "http: createHttp({ port: 3000 })"
+const bot = createBot({
+  transport: web({ auth: { secret } }),
+  http: createHttp({ port: 3000 }),
+  storage: sqlite({ path: 'data/bot.sqlite' }),
+  plugins: [ping],
+});
+
+await bot.start();
+```
+
+</TabItem>
+</Tabs>
+
+</div>
+</div>
+</div>
+
+<div class="faixa">
+
+## Quatro peças sustentam o bot
+
+<div class="vaos">
+<div>
+
+### Core
+
+Recebe cada mensagem, põe em fila, acha o comando e chama o seu plugin.
+
+- [Conheça o core](/usebridger/pacotes/core/)
+
+</div>
+<div>
+
+### Transport
+
+Liga o bot a uma plataforma: recebe as mensagens e envia as respostas.
+
+- [WhatsApp](/usebridger/pacotes/transport-baileys/)
+- [Telegram](/usebridger/pacotes/transport-telegram/)
+- [Chat web](/usebridger/pacotes/transport-web/)
+
+</div>
+<div>
+
+### Storage
+
+Guarda os dados dos plugins, a sessão e os jobs agendados.
+
+- [SQLite](/usebridger/pacotes/storage-sqlite/)
+- [Postgres](/usebridger/pacotes/storage-postgres/)
+
+</div>
+<div>
+
+### Plugin
+
+É o que o seu bot faz: comandos, reações a eventos e tarefas.
+
+- [Escreva o primeiro](/usebridger/comecando/primeiro-plugin/)
+- [Métricas](/usebridger/pacotes/plugin-metrics/)
+
+</div>
+</div>
+
+</div>
+
+<div class="faixa vinho">
+
+## O que você não precisa escrever
+
+<div class="pronto">
+<div>
+
+### [Comandos](/usebridger/guias/comandos/)
+
+Prefixo, argumentos e permissões já resolvidos antes de o seu código rodar.
+
+</div>
+<div>
+
+### [Conversas guiadas](/usebridger/comecando/conversa-guiada/)
+
+Pergunta, espera a resposta e segue para a próxima.
+
+</div>
+<div>
+
+### [Fila de saída](/usebridger/pacotes/core/outbound-queue/)
+
+Ritmo de envio por chat, nova tentativa em falha e divisão de texto longo.
+
+</div>
+<div>
+
+### [Config e segredos](/usebridger/guias/config/)
+
+Cada plugin declara o que aceita em um schema Zod. Segredo não vai para o log.
+
+</div>
+<div>
+
+### [Tarefas agendadas](/usebridger/guias/scheduler/)
+
+Os jobs ficam no storage do bot, em SQLite ou Postgres.
+
+</div>
+<div>
+
+### [Testes sem rede](/usebridger/guias/testes/)
+
+Um bot de verdade sobre um transport falso, com matchers para o Vitest.
+
+</div>
+</div>
+
+</div>
+
+<div class="faixa rosa">
+<div class="lado-a-lado">
+<div>
+
+## Mande a documentação para o seu assistente
+
+Copie o link e peça ao Claude, ao ChatGPT ou ao Cursor para consultar enquanto constrói o bot com você.
+
+</div>
+<div>
+
+```text
+https://thera-org.github.io/usebridger/llms.txt
+```
+
+O [`llms.txt`](/usebridger/llms.txt) é o índice, com um conjunto por tópico e um por pacote. A versão [completa](/usebridger/llms-full.txt) traz todas as páginas num arquivo só, e a [resumida](/usebridger/llms-small.txt) cabe em contextos menores.
+
+</div>
+</div>
+</div>
+
+<div class="faixa">
+
+## Para onde ir agora
+
+<div class="pronto">
+<div>
+
+### [Guias](/usebridger/guias/)
+
+Como escrever um plugin: eventos, mídia, storage, services e portabilidade.
+
+</div>
+<div>
+
+### [Conceitos](/usebridger/conceitos/)
+
+Como o Bridger funciona e por quê. As [perguntas frequentes](/usebridger/conceitos/perguntas/) apontam para cada resposta.
+
+</div>
+<div>
+
+### [Referência](/usebridger/pacotes/core/)
+
+A documentação de cada pacote, e como o [release](/usebridger/contribuindo/release/) deles funciona.
+
+</div>
+</div>
+
+</div>

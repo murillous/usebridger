@@ -12,7 +12,7 @@ import { dirname, join, posix } from 'node:path';
 // Também lido pelo astro.config.mjs: o `base` do GitHub Pages precisa ser o mesmo nos links
 // reescritos aqui e nas rotas do site.
 export const BASE = '/usebridger';
-const REPO = 'https://github.com/murillous/usebridger';
+const REPO = 'https://github.com/thera-org/usebridger';
 
 export interface Entry {
   /** Caminho do Markdown de origem, relativo à raiz do repositório (separador `/`). */

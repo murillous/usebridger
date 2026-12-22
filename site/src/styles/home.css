@@ -1,0 +1,272 @@
+:root[data-has-hero] {
+  --sl-content-width: 72rem;
+  --sl-content-pad-x: clamp(1.25rem, 4vw, 3rem);
+}
+/* O conteúdo da home é feito de faixas: quem dá o espaço são elas. */
+:root[data-has-hero] :is(.content-panel, main) {
+  padding-block: 0;
+}
+:root[data-has-hero] .sl-container > * + *,
+:root[data-has-hero] .sl-markdown-content > * + * {
+  margin-top: 0;
+}
+:root[data-has-hero] .sl-markdown-content .sl-anchor-link {
+  display: none;
+}
+:root[data-has-hero] footer {
+  padding-block: 1.5rem;
+}
+
+.abertura,
+.faixa {
+  /* Sangra até a borda da janela a partir da coluna de conteúdo. */
+  margin-inline: calc(50% - 50vw);
+  padding-inline: max(var(--sl-content-pad-x), calc(50vw - var(--sl-content-width) / 2));
+}
+
+.abertura {
+  position: relative;
+  background: var(--zarcao);
+  color: var(--vinho);
+  --deck: 1.75rem;
+  --vao: clamp(4rem, 8vw, 6.5rem);
+}
+.abertura-dentro {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: clamp(2.5rem, 7vh, 5rem);
+}
+.abertura h1 {
+  font-size: clamp(2.75rem, 1.5rem + 5vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--vinho);
+}
+.abertura p {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  line-height: 1.5;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.acoes .sl-link-button {
+  border-radius: 1.6rem 1.6rem 1.6rem 0;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 1.125rem;
+  border: 0;
+  color: var(--vinho);
+  background: #ff8557;
+}
+.acoes .sl-link-button.primary {
+  color: #fff;
+  background: var(--vinho);
+}
+.acoes .sl-link-button:hover {
+  background: #fff;
+  color: var(--vinho);
+}
+.abertura :focus-visible {
+  outline-color: #fff;
+}
+
+.cena {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  align-self: end;
+}
+.cena .bot {
+  height: clamp(8.5rem, 24vw, 16.5rem);
+  width: auto;
+  flex: none;
+  color: #fff;
+}
+.cena .balao {
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1;
+  padding: 1.1em 1.2em;
+  border-radius: 1.6em 1.6em 1.6em 0;
+}
+.balao.chega {
+  background: var(--ceu);
+}
+.balao.sai {
+  background: var(--rosa);
+}
+
+/* A ponte termina no chão em Vinho, que é a faixa seguinte. */
+.ponte {
+  margin-inline: calc(50% - 50vw);
+  height: calc(var(--deck) + var(--vao));
+  /* Esconde a linha que o arredondamento da máscara deixa no encontro com o chão. */
+  margin-bottom: -2px;
+  background: linear-gradient(var(--vinho) var(--deck), transparent 0);
+}
+.ponte::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--vinho);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 110'%3E%3Cpath d='M0 0H160V110H141V61A61 61 0 0 0 19 61V110H0Z'/%3E%3C/svg%3E")
+    center var(--deck) / auto var(--vao) repeat-x;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .balao.chega {
+    animation: chega 1.1s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .cena .bot {
+    animation: pula 0.5s 1.55s ease-out;
+    transform-origin: 50% 100%;
+  }
+  .bot .olhos {
+    animation: pisca 0.24s 1.6s;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .balao.sai {
+    animation: sai 0.45s 1.9s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+    transform-origin: 0 100%;
+  }
+}
+@keyframes chega {
+  from {
+    transform: translateX(-90vw);
+  }
+}
+@keyframes pula {
+  40% {
+    transform: translateY(-9%) scale(0.98, 1.03);
+  }
+  80% {
+    transform: scale(1.04, 0.95);
+  }
+}
+@keyframes pisca {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes sai {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Faixas */
+.faixa {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+.sl-markdown-content .faixa h2 {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.sl-markdown-content .faixa h3 {
+  font-size: 1.375rem;
+}
+.faixa.vinho {
+  background: var(--vinho);
+  color: #fbeaf3;
+  --sl-color-white: #fff;
+  --sl-color-text-accent: var(--ipe);
+  --sl-color-gray-3: #e6cfdb;
+  --sl-color-gray-5: #7a3a5e;
+  --sl-color-gray-6: #57213f;
+}
+.faixa.rosa {
+  background: var(--rosa);
+  color: var(--vinho);
+  --sl-color-white: var(--vinho);
+  --sl-color-text-accent: var(--vinho);
+  --sl-color-gray-6: #ffd4e7;
+}
+.lado-a-lado {
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+.sl-markdown-content .faixa .lado-a-lado > * {
+  min-width: 0;
+  margin-top: 0;
+}
+.faixa .lado-a-lado p {
+  font-size: 1.125rem;
+}
+.faixa.vinho .expressive-code .frame pre {
+  background: #210417;
+}
+
+/* As quatro peças são os quatro vãos de uma ponte. */
+.vaos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.sl-markdown-content .vaos > div {
+  margin: 0;
+  padding: 7rem 1.5rem 1.75rem;
+  border-radius: 10rem 10rem 0 0;
+  color: var(--vinho);
+  --sl-color-white: var(--vinho);
+  --sl-color-text-accent: var(--vinho);
+}
+.vaos > div:nth-child(1) {
+  background: var(--zarcao);
+}
+.vaos > div:nth-child(2) {
+  background: var(--ceu);
+}
+.vaos > div:nth-child(3) {
+  background: var(--ipe);
+}
+.vaos > div:nth-child(4) {
+  background: var(--rosa);
+}
+.sl-markdown-content .vaos h3 {
+  font-size: 2rem;
+}
+.sl-markdown-content .vaos ul {
+  list-style: none;
+  padding: 0;
+  font-weight: 600;
+}
+
+.sl-markdown-content .pronto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 2.25rem 3rem;
+  margin-top: 3rem;
+}
+.sl-markdown-content .pronto > div {
+  margin: 0;
+}
+.sl-markdown-content .pronto p {
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 62rem) {
+  .abertura-dentro {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .abertura-texto {
+    padding-bottom: 4rem;
+  }
+  .lado-a-lado {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+  }
+}

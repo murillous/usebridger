@@ -5,8 +5,9 @@ import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightTypeDoc, { typeDocSidebarGroup } from 'starlight-typedoc';
 import { renderIndex } from './scripts/llms.ts';
 import { BASE } from './scripts/sync-content.ts';
+import { estiloDeCodigo, temaDeCodigo } from './src/styles/codigo.ts';
 
-const SITE = 'https://murillous.github.io';
+const SITE = 'https://thera-org.github.io';
 
 // Astro só lê a config como `export default` (por isso a exceção no biome.json).
 export default defineConfig({
@@ -16,13 +17,37 @@ export default defineConfig({
     starlight({
       title: 'Bridger',
       description: 'Framework de bots de mensageria: transports, storage e plugins.',
+      logo: { src: './src/assets/bridger-sobre-zarcao.svg', replacesTitle: true },
+      favicon: '/favicon.svg',
+      head: [
+        {
+          tag: 'link',
+          attrs: { rel: 'apple-touch-icon', href: `${BASE}/apple-touch-icon.png` },
+        },
+      ],
+      customCss: [
+        '@fontsource-variable/gabarito',
+        '@fontsource-variable/onest',
+        '@fontsource-variable/jetbrains-mono',
+        './src/styles/tema.css',
+      ],
+      components: {
+        Hero: './src/components/Hero.astro',
+        PageTitle: './src/components/PageTitle.astro',
+      },
+      // Um tema só: o código fica sobre Vinho no claro e no escuro.
+      expressiveCode: {
+        themes: [temaDeCodigo],
+        useStarlightUiThemeColors: false,
+        styleOverrides: estiloDeCodigo,
+      },
       defaultLocale: 'root',
       locales: {
         root: { label: 'Português', lang: 'pt-BR' },
         en: { label: 'English', lang: 'en' },
       },
       social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/murillous/usebridger' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/thera-org/usebridger' },
       ],
       // Link quebrado (rota ou âncora) falha o build.
       plugins: [
@@ -91,7 +116,7 @@ export default defineConfig({
       // Páginas sincronizadas trazem `editUrl` próprio apontando para o Markdown de origem; esta
       // base vale só para as escritas à mão em site/. Edita-se na develop: os PRs vão para ela
       // (ADR 0081), e a main só recebe o release.
-      editLink: { baseUrl: 'https://github.com/murillous/usebridger/edit/develop/site/' },
+      editLink: { baseUrl: 'https://github.com/thera-org/usebridger/edit/develop/site/' },
       sidebar: [
         { label: 'Começando', items: [{ autogenerate: { directory: 'comecando' } }] },
         { label: 'Guias', items: [{ autogenerate: { directory: 'guias' } }] },

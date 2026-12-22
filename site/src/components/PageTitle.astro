@@ -1,0 +1,17 @@
+---
+// Título da página sobre a cor da seção dela, a mesma do arco na barra lateral (tema.css).
+const { entry, id } = Astro.locals.starlightRoute;
+const secao = id.replace(/^en\//, '').split('/')[0];
+---
+
+{/* `_top` é o id que o "Nesta página" do Starlight espera; a constante dele não é pública. */}
+<h1 id="_top" class="titulo" data-secao={secao}>{entry.data.title}</h1>
+
+<style>
+  .titulo {
+    color: var(--vinho);
+    font-size: var(--sl-text-h1);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+</style>

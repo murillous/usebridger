@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`__package__` é um plugin do [Bridger](https://github.com/murillous/usebridger), framework de bots
+`__package__` é um plugin do [Bridger](https://github.com/thera-org/usebridger), framework de bots
 de mensageria. O plugin (`name: '__name__'`, export `__export__`) fica em `src/index.ts` e o teste em
 `src/index.test.ts`.
 
@@ -41,6 +41,6 @@ de mensageria. O plugin (`name: '__name__'`, export `__export__`) fica em `src/i
 
 - **Tipos e JSDoc**, na versão instalada: `node_modules/@usebridger/core/dist/*.d.mts` e
   `node_modules/@usebridger/testing/dist/*.d.mts`.
-- **Guias do autor de plugin:** https://github.com/murillous/usebridger/tree/main/docs/guias
+- **Guias do autor de plugin:** https://github.com/thera-org/usebridger/tree/main/docs/guias
 - **Como cada módulo do core funciona:**
-  https://github.com/murillous/usebridger/tree/main/packages/core/docs
+  https://github.com/thera-org/usebridger/tree/main/packages/core/docs

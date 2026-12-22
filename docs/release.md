@@ -41,7 +41,7 @@ O `workflow_dispatch` roda o mesmo fluxo à mão, só a partir da `main`.
 Um PR aberto com o `GITHUB_TOKEN` não dispara outros workflows, e o PR de versão ficaria sem os
 checks do `ci.yml`. Por isso o PR é aberto com o token de um App:
 
-1. Crie um App na conta `murillous` (Settings → Developer settings → GitHub Apps), sem webhook,
+1. Crie um App na organização `thera-org` (Settings → Developer settings → GitHub Apps), sem webhook,
    com as permissões de repositório **Contents: Read and write** e **Pull requests: Read and
    write**.
 2. Instale o App só no repositório `usebridger`.
@@ -53,7 +53,7 @@ checks do `ci.yml`. Por isso o PR é aberto com o token de um App:
 Em regime, o workflow publica sem token: o pnpm troca o token OIDC do GitHub Actions
 (`id-token: write`) por uma credencial de curta duração do npm e publica com provenance. Para
 cada pacote, em npmjs.com → pacote → Settings → **Trusted Publisher**: GitHub Actions, dono
-`murillous`, repositório `usebridger`, workflow `release.yml`.
+`thera-org`, repositório `usebridger`, workflow `release.yml`.
 
 O Trusted Publishing não cria pacote: só publica num pacote que já existe.
 
