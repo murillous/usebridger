@@ -34,7 +34,7 @@ const bot = createBot({
 | API de outra sessão (`erp`) | `/sessions/erp/api/...` |
 | Spec OpenAPI 3.2 do processo (core e plugins carregados) | `GET /openapi.json` |
 | Spec sem subir o bot (build, CI) | `bridger openapi ./src/plugins.ts --out openapi.json` |
-| Spec só do core, para consulta | [no site](https://murillous.github.io/usebridger/openapi/) e em [JSON](https://murillous.github.io/usebridger/openapi.json) |
+| Spec só do core, para consulta | [no site](https://thera-org.github.io/usebridger/openapi/) e em [JSON](https://thera-org.github.io/usebridger/openapi.json) |
 
 A porta só abre se algum plugin ou o transport registrar rota; um painel servido por plugin (como
 o do exemplo) já basta. Detalhes do servidor em [HTTP e WebSocket](../../packages/core/docs/http.md).

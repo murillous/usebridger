@@ -161,3 +161,4 @@ Um ADR novo entra no fim da lista.
 - [0139](0139-benchmark-fora-do-pr.md) — Benchmark fora do caminho do PR: roda no push na `develop`/`main` e no PR com o label `bench`
 - [0140](0140-ator-contact-e-auditoria-de-comandos.md) — Remetente como ator `contact` da auditoria no fluxo de mensagem e `kernel.command.*` para comando `owner` ou de papel custom
 - [0141](0141-figurinha-com-audio.md) — Figurinha com áudio: `audio` no `sticker` e capability `send.sticker.audio`, exigida quando o áudio vem; o Baileys envia pelo `relayMessage`
+- [0142](0142-repositorio-na-thera-org.md) — Repositório e site na `thera-org`; o Bridger continua Apache-2.0 e o que é pago fica em repositório privado

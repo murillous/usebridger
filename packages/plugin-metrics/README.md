@@ -20,6 +20,6 @@ const tokens = m.counter({ name: 'ai_tokens_total', help: 'Tokens', labelNames: 
 tokens.inc({ model, kind: 'input' }, usage.inputTokens);
 ```
 
-- [Documentação](https://github.com/murillous/usebridger/blob/main/packages/plugin-metrics/docs/README.md)
+- [Documentação](https://github.com/thera-org/usebridger/blob/main/packages/plugin-metrics/docs/README.md)
 
-Licença [Apache-2.0](https://github.com/murillous/usebridger/blob/main/LICENSE).
+Licença [Apache-2.0](https://github.com/thera-org/usebridger/blob/main/LICENSE).

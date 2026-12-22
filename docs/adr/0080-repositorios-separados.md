@@ -1,7 +1,8 @@
 # ADR 0080 — Kernel e LumaBot em repositórios separados
 
 **Status:** Aceito (2026-10-10) · Plugins oficiais no kernel:
-substituído pelo [ADR 0082](0082-plugins-da-luma-no-lumabot.md)
+substituído pelo [ADR 0082](0082-plugins-da-luma-no-lumabot.md) · Dono do repositório:
+substituído pelo [ADR 0142](0142-repositorio-na-thera-org.md)
 
 ## Contexto
 

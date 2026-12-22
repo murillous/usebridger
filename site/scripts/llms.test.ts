@@ -14,7 +14,7 @@ import {
 import { collectEntries, routeOf } from './sync-content.ts';
 
 const root = join(import.meta.dirname, '..', '..');
-const site = 'https://murillous.github.io/usebridger/';
+const site = 'https://thera-org.github.io/usebridger/';
 
 // Ids de página do site: os sincronizados do repo e os escritos à mão em comecando/.
 const synced = collectEntries(root).map((e) => routeOf(e.out));

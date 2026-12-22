@@ -1,6 +1,7 @@
 # ADR 0025 — Licença Apache-2.0
 
-**Status:** Aceito (2026-10-06) · Decisão **D25** do [plano](../../BRIDGER_PLAN.md#4-decisões)
+**Status:** Aceito (2026-10-06) · Decisão **D25** do [plano](../../BRIDGER_PLAN.md#4-decisões) · Mantida na
+transferência para a Thera: [ADR 0142](0142-repositorio-na-thera-org.md)
 
 ## Contexto
 
