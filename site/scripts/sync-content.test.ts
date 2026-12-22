@@ -43,8 +43,8 @@ it('reescreve link entre arquivos sincronizados para a rota com o base, preserva
 it('manda link para fora do conteúdo sincronizado ao GitHub (arquivo e pasta)', () => {
   const md = '[a](../../packages/core/src/x.ts#L3) [b](../../packages/core/src/)';
   expect(rewriteLinks(md, 'docs/guias/storage.md', ctx)).toBe(
-    '[a](https://github.com/murillous/usebridger/blob/main/packages/core/src/x.ts#L3) ' +
-      '[b](https://github.com/murillous/usebridger/tree/main/packages/core/src)',
+    '[a](https://github.com/thera-org/usebridger/blob/main/packages/core/src/x.ts#L3) ' +
+      '[b](https://github.com/thera-org/usebridger/tree/main/packages/core/src)',
   );
 });
 

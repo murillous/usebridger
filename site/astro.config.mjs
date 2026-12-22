@@ -6,7 +6,7 @@ import starlightTypeDoc, { typeDocSidebarGroup } from 'starlight-typedoc';
 import { renderIndex } from './scripts/llms.ts';
 import { BASE } from './scripts/sync-content.ts';
 
-const SITE = 'https://murillous.github.io';
+const SITE = 'https://thera-org.github.io';
 
 // Astro só lê a config como `export default` (por isso a exceção no biome.json).
 export default defineConfig({
@@ -22,7 +22,7 @@ export default defineConfig({
         en: { label: 'English', lang: 'en' },
       },
       social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/murillous/usebridger' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/thera-org/usebridger' },
       ],
       // Link quebrado (rota ou âncora) falha o build.
       plugins: [
@@ -91,7 +91,7 @@ export default defineConfig({
       // Páginas sincronizadas trazem `editUrl` próprio apontando para o Markdown de origem; esta
       // base vale só para as escritas à mão em site/. Edita-se na develop: os PRs vão para ela
       // (ADR 0081), e a main só recebe o release.
-      editLink: { baseUrl: 'https://github.com/murillous/usebridger/edit/develop/site/' },
+      editLink: { baseUrl: 'https://github.com/thera-org/usebridger/edit/develop/site/' },
       sidebar: [
         { label: 'Começando', items: [{ autogenerate: { directory: 'comecando' } }] },
         { label: 'Guias', items: [{ autogenerate: { directory: 'guias' } }] },

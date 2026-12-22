@@ -1,6 +1,6 @@
 name: Docs
 
-# Publica o site (site/) no GitHub Pages, em murillous.github.io/usebridger (ADR 0099). A `main` só
+# Publica o site (site/) no GitHub Pages, em thera-org.github.io/usebridger (ADR 0099). A `main` só
 # recebe a `develop` no release (ADR 0081), então o site sai a cada release.
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
   build:
     name: Build
     # Fork ou branch errada no workflow_dispatch não publicam.
-    if: github.repository == 'murillous/usebridger' && github.ref == 'refs/heads/main'
+    if: github.repository == 'thera-org/usebridger' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

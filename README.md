@@ -101,7 +101,7 @@ node main.ts
 No celular: WhatsApp, **Aparelhos conectados**, **Conectar um aparelho**, e leia o QR do terminal.
 Depois, mande `!ping` ao número do bot, de outro contato: a resposta é `pong`. Nas próximas
 execuções não há QR, porque as credenciais ficam no SQLite. Para parear por código em vez de QR e
-para o passo a passo completo: [Seu primeiro bot](https://murillous.github.io/usebridger/comecando/primeiro-bot/).
+para o passo a passo completo: [Seu primeiro bot](https://thera-org.github.io/usebridger/comecando/primeiro-bot/).
 
 ### Um plugin como projeto próprio
 
@@ -113,11 +113,11 @@ npm test
 ```
 
 O gerador cria o plugin (`src/index.ts`), um teste e a configuração de build, prontos para
-publicar no npm. Detalhes em [Seu primeiro plugin](https://murillous.github.io/usebridger/comecando/primeiro-plugin/).
+publicar no npm. Detalhes em [Seu primeiro plugin](https://thera-org.github.io/usebridger/comecando/primeiro-plugin/).
 
 ## Para se aprofundar
 
-- **Site de documentação**: <https://murillous.github.io/usebridger/> (começando, guias, pacotes e
+- **Site de documentação**: <https://thera-org.github.io/usebridger/> (começando, guias, pacotes e
   referência da API).
 - **Guias do autor de plugin**: [`docs/guias/`](docs/guias/README.md) (comandos, config, storage,
   scheduler, testes, portabilidade).

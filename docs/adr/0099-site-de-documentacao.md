@@ -1,6 +1,7 @@
 # ADR 0099 — Site de documentação com Starlight
 
-**Status:** Aceito (2026-10-15) · Detalha **D81** ([ADR 0081](0081-release-a-partir-da-main.md))
+**Status:** Aceito (2026-10-15) · Detalha **D81** ([ADR 0081](0081-release-a-partir-da-main.md)) ·
+Endereço do site: substituído pelo [ADR 0142](0142-repositorio-na-thera-org.md)
 
 ## Contexto
 

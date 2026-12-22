@@ -22,7 +22,7 @@ jobs:
   release:
     name: Release
     # Fork ou branch errada no workflow_dispatch não publicam.
-    if: github.repository == 'murillous/usebridger' && github.ref == 'refs/heads/main'
+    if: github.repository == 'thera-org/usebridger' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # O mesmo Postgres do ci.yml: o gate roda a suíte inteira.
     services:

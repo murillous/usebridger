@@ -97,7 +97,7 @@ não vai para o tarball.
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/murillous/usebridger.git",
+    "url": "git+https://github.com/thera-org/usebridger.git",
     "directory": "packages/<nome>"
   },
   "type": "module",

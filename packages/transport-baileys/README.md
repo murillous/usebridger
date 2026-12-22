@@ -22,6 +22,6 @@ await bot.start();
 
 Requer Node 24 ou mais novo.
 
-- [Documentação](https://github.com/murillous/usebridger/blob/main/packages/transport-baileys/docs/README.md)
+- [Documentação](https://github.com/thera-org/usebridger/blob/main/packages/transport-baileys/docs/README.md)
 
-Licença [Apache-2.0](https://github.com/murillous/usebridger/blob/main/LICENSE).
+Licença [Apache-2.0](https://github.com/thera-org/usebridger/blob/main/LICENSE).
