@@ -9,7 +9,7 @@ registradas; para mudar uma, proponha um ADR novo que a substitua.
 - **Pacotes** (`packages/*`): pnpm workspace, TypeScript, Node 24+. Setup, comandos, layout de
   pacote, imports e regras do Biome estão no `CONTRIBUTING.md` (seção "Desenvolvimento do
   monorepo") — leia antes de criar ou mexer num pacote.
-- O LumaBot (app de referência, plugins da Luma e `legacy/`) vive em `murillous/LumaBot` e usa
+- O LumaBot (app de referência, plugins da Luma e `legacy/`) vive em `thera-org/LumaBot` e usa
   os pacotes do npm ([ADR 0080](docs/adr/0080-repositorios-separados.md),
   [ADR 0082](docs/adr/0082-plugins-da-luma-no-lumabot.md)). O monorepo publica só o plugin
   oficial `plugin-metrics` ([ADR 0103](docs/adr/0103-plugins-oficiais-de-metricas-e-dashboard.md));

@@ -3,7 +3,8 @@
 **Status:** Aceito (2026-12-22) · Substitui o dono do repositório no
 [ADR 0080](0080-repositorios-separados.md) e o endereço do site no
 [ADR 0099](0099-site-de-documentacao.md) · Mantém o [ADR 0025](0025-licenca-apache-2.md) e o
-[ADR 0026](0026-open-core-repo-privado.md)
+[ADR 0026](0026-open-core-repo-privado.md) · Endereço do LumaBot: substituído pelo
+[ADR 0143](0143-lumabot-na-thera-org.md)
 
 ## Contexto
 

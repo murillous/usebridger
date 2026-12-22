@@ -2,7 +2,8 @@
 
 **Status:** Aceito (2026-10-10) · Plugins oficiais no kernel:
 substituído pelo [ADR 0082](0082-plugins-da-luma-no-lumabot.md) · Dono do repositório:
-substituído pelo [ADR 0142](0142-repositorio-na-thera-org.md)
+substituído pelo [ADR 0142](0142-repositorio-na-thera-org.md) · Endereço do LumaBot: substituído
+pelo [ADR 0143](0143-lumabot-na-thera-org.md)
 
 ## Contexto
 

@@ -432,7 +432,7 @@ Medidas no CI com `FakeTransport` (sem I/O de rede). PR falha se regredir mais d
 ## 9. Roadmap
 
 Um ID por issue (`M1-2`; sub-issues `M1-2.1`), citado nos commits. M0 a M3 estão entregues. O M4,
-o M5 (exceto M5-4 e M5-6) e a virada (V1-1, V1-2 e V1-4) vivem no `murillous/LumaBot` (D82).
+o M5 (exceto M5-4 e M5-6) e a virada (V1-1, V1-2 e V1-4) vivem no `thera-org/LumaBot` (D82).
 
 ### M0 — Fundação
 
@@ -535,7 +535,7 @@ sem rota nem auth próprias. Atendimento humano fica com cada app (ex.: Chatwoot
 
 ## 10. Checklist de paridade com o legacy
 
-Vive no `murillous/LumaBot`, com o M4 e o M5 (D80, D82).
+Vive no `thera-org/LumaBot`, com o M4 e o M5 (D80, D82).
 
 ---
 

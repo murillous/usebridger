@@ -2,7 +2,7 @@
 
 Registros de decisão de arquitetura (o PORQUÊ) do kernel. O código e as docs citam a decisão como
 `DNN` (= `ADR 00NN`).
-Os ADRs do LumaBot atual continuam em [`legacy/docs/adr/`](https://github.com/murillous/LumaBot/tree/main/legacy/docs/adr).
+Os ADRs do LumaBot atual continuam em [`legacy/docs/adr/`](https://github.com/thera-org/LumaBot/tree/main/legacy/docs/adr).
 
 ## Formato
 
@@ -162,3 +162,4 @@ Um ADR novo entra no fim da lista.
 - [0140](0140-ator-contact-e-auditoria-de-comandos.md) — Remetente como ator `contact` da auditoria no fluxo de mensagem e `kernel.command.*` para comando `owner` ou de papel custom
 - [0141](0141-figurinha-com-audio.md) — Figurinha com áudio: `audio` no `sticker` e capability `send.sticker.audio`, exigida quando o áudio vem; o Baileys envia pelo `relayMessage`
 - [0142](0142-repositorio-na-thera-org.md) — Repositório e site na `thera-org`; o Bridger continua Apache-2.0 e o que é pago fica em repositório privado
+- [0143](0143-lumabot-na-thera-org.md) — LumaBot na `thera-org`, público; a parte paga da Luma fica em repositório privado

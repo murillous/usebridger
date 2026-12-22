@@ -22,7 +22,7 @@ plugins.
   métricas Prometheus.
 - **Kit de testes**: teste o plugin sobre um transport falso, sem rede.
 
-Exemplo real de um bot construído sobre o Bridger: [LumaBot](https://github.com/murillous/LumaBot).
+Exemplo real de um bot construído sobre o Bridger: [LumaBot](https://github.com/thera-org/LumaBot).
 
 ## Pacotes
 
