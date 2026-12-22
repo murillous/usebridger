@@ -7,6 +7,10 @@
   "engines": {
     "node": ">=24"
   },
+  "imports": {
+    "#marca": "./marca/marca.ts",
+    "#animacao": "./marca/animacao.ts"
+  },
   "scripts": {
     "build": "pnpm -r build",
     "docs": "pnpm --filter @usebridger/site run docs",

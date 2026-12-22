@@ -1,5 +1,7 @@
 # Bridger
 
+![O bot do Bridger numa ponte recebe a mensagem !ping e responde pong](marca/bridger.gif)
+
 **Bridger é um framework para bots de mensageria em TypeScript.** Ele cuida do que todo bot
 precisa (filas, comandos, eventos, agendamento, config, storage) e não depende de uma plataforma:
 você escolhe onde o bot roda (WhatsApp, Telegram, chat web) e escreve o comportamento dele em
