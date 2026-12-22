@@ -1,5 +1,13 @@
 # @usebridger/storage-postgres
 
+## 0.3.7
+
+### Patch Changes
+
+- 3f39bfb: O repositório mudou para `thera-org/usebridger` e o site para `thera-org.github.io/usebridger`. A API e a licença não mudam.
+- Updated dependencies [3f39bfb]
+  - @usebridger/core@0.13.1
+
 ## 0.3.6
 
 ### Patch Changes

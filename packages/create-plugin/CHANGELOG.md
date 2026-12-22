@@ -1,5 +1,11 @@
 # create-bridger-plugin
 
+## 0.4.2
+
+### Patch Changes
+
+- 3f39bfb: O repositório mudou para `thera-org/usebridger` e o site para `thera-org.github.io/usebridger`. A API e a licença não mudam.
+
 ## 0.4.1
 
 ### Patch Changes
