@@ -1,5 +1,13 @@
 # @usebridger/testing
 
+## 0.8.1
+
+### Patch Changes
+
+- 3f39bfb: O repositório mudou para `thera-org/usebridger` e o site para `thera-org.github.io/usebridger`. A API e a licença não mudam.
+- Updated dependencies [3f39bfb]
+  - @usebridger/core@0.13.1
+
 ## 0.8.0
 
 ### Minor Changes
