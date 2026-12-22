@@ -1,0 +1,63 @@
+---
+// Rodapé do Starlight; na home (e na 404) ganha a faixa de quem faz o Bridger.
+import { Icon } from '@astrojs/starlight/components';
+import Default from '@astrojs/starlight/components/Footer.astro';
+import thera from '#assets/thera.svg';
+
+const { entry, lang } = Astro.locals.starlightRoute;
+const ingles = lang === 'en';
+const redes = [
+  { icone: 'instagram', nome: 'Instagram', href: 'https://www.instagram.com/therasoftwarehouse/' },
+  { icone: 'linkedin', nome: 'LinkedIn', href: 'https://br.linkedin.com/company/therash' },
+  { icone: 'github', nome: 'GitHub', href: 'https://github.com/thera-org' },
+] as const;
+// Dados estruturados: ligam os nomes pelos quais procuram o Bridger ao site e à Thera.
+const dados = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'Bridger',
+  alternateName: ['usebridger', 'Bridger Bot'],
+  description: entry.data.description,
+  url: new URL(`${import.meta.env.BASE_URL}/`, Astro.site).href,
+  codeRepository: 'https://github.com/thera-org/usebridger',
+  programmingLanguage: 'TypeScript',
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  author: {
+    '@type': 'Organization',
+    name: 'Thera Software House',
+    url: 'https://therash.com.br/',
+    sameAs: redes.map(({ href }) => href),
+  },
+};
+---
+
+<Default />
+{
+  entry.data.hero && (
+    <section class="faixa vinho thera" aria-label="Thera Software House">
+      <div class="thera-marca">
+        <a href="https://therash.com.br/">
+          <img src={thera.src} width={thera.width} height={thera.height} alt="Thera Software House" loading="lazy" />
+        </a>
+        <p>{ingles ? 'Bridger is built by Thera Software House' : 'O Bridger é feito pela Thera Software House'}</p>
+      </div>
+      <ul class="thera-links">
+        <li>
+          <a href="https://therash.com.br/">
+            <Icon name="external" />
+            therash.com.br
+          </a>
+        </li>
+        {redes.map(({ icone, nome, href }) => (
+          <li>
+            <a href={href}>
+              <Icon name={icone} />
+              {nome}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(dados)} />
+    </section>
+  )
+}

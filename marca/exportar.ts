@@ -91,6 +91,7 @@ async function exportaIcones() {
   await Promise.all([
     ...[512, 192, 180].map((l) => reduz(mestre, l, join(aqui, 'icone', `icone-${l}.png`))),
     reduz(redondo, 48, join(aqui, 'icone', 'icone.ico')),
+    reduz(redondo, 48, join(site, 'public', 'favicon.ico')),
     reduz(mestre, 180, join(site, 'public', 'apple-touch-icon.png')),
   ]);
 }

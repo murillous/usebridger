@@ -20,6 +20,11 @@ export default defineConfig({
       logo: { src: './src/assets/bridger-sobre-zarcao.svg', replacesTitle: true },
       favicon: '/favicon.svg',
       head: [
+        // Para navegador que não lê favicon em SVG.
+        {
+          tag: 'link',
+          attrs: { rel: 'icon', href: `${BASE}/favicon.ico`, sizes: '48x48' },
+        },
         {
           tag: 'link',
           attrs: { rel: 'apple-touch-icon', href: `${BASE}/apple-touch-icon.png` },
@@ -32,6 +37,7 @@ export default defineConfig({
         './src/styles/tema.css',
       ],
       components: {
+        Footer: './src/components/Footer.astro',
         Hero: './src/components/Hero.astro',
         PageTitle: './src/components/PageTitle.astro',
       },
